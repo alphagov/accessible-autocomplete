@@ -12,6 +12,8 @@ on:
 # Our Sauce Labs account only allows 5 tests to run at a time.
 concurrency: saucelabs
 
+permissions: {}
+
 jobs:
   saucelabs:
     name: Build & test (with Sauce Labs)
