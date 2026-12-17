@@ -9,18 +9,20 @@ updates:
 
   #   # Group packages into shared PR
   #   groups:
-  #     build:
-  #       patterns:
-  #         - "@babel/*"
+  #     css:
   #         - "autoprefixer"
-  #         - "babel-*"
-  #         - "core-js"
   #         - "cssnano"
   #         - "cssnano-*"
   #         - "css-loader"
   #         - "mini-css-extract-plugin"
   #         - "postcss"
   #         - "postcss-*"
+  #
+  #     build:
+  #       patterns:
+  #         - "@babel/*"
+  #         - "babel-*"
+  #         - "core-js"
   #         - "source-map-loader"
   #         - "terser-*"
   #         - "webpack"
