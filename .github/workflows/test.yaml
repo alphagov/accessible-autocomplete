@@ -18,7 +18,11 @@ permissions: {}
 jobs:
   test:
     name: Build & basic tests
-    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    runs-on: ubuntu-26.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-resolute
+      options: --user 1001
 
     steps:
       - name: Checkout code
