@@ -63,7 +63,6 @@
     "postcss": "^8.4.35",
     "postcss-loader": "^8.1.0",
     "preact": "^8.5.3",
-    "puppeteer": "^22.15.0",
     "source-map-loader": "^5.0.0",
     "standard": "^17.1.0",
     "terser-webpack-plugin": "^5.3.9",
