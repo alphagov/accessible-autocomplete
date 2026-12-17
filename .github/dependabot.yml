@@ -39,7 +39,6 @@ updates:
   #       patterns:
   #         - "chalk"
   #         - "cross-env"
-  #         - "dotenv"
   #         - "husky"
   #         - "npm-run-all"
 
