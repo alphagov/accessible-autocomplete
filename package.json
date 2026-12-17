@@ -48,7 +48,6 @@
     "cross-env": "^7.0.3",
     "css-loader": "^7.1.5",
     "cssnano": "^10.1.1",
-    "cssnano-preset-default": "^9.8.0",
     "express": "^5.3.0",
     "husky": "^9.1.5",
     "karma": "^6.4.4",

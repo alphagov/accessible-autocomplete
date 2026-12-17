@@ -12,7 +12,6 @@ updates:
   #     css:
   #         - "autoprefixer"
   #         - "cssnano"
-  #         - "cssnano-*"
   #         - "css-loader"
   #         - "mini-css-extract-plugin"
   #         - "postcss"
