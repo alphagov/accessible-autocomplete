@@ -33,7 +33,7 @@
     "version": "git add -A dist"
   },
   "devDependencies": {
-    "@babel/core": "^7.23.9",
+    "@babel/core": "^8.1.7",
     "@babel/eslint-parser": "^7.23.10",
     "@babel/plugin-transform-react-jsx": "^7.23.4",
     "@babel/preset-env": "^7.23.9",
