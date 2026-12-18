@@ -37,7 +37,6 @@
     "@babel/eslint-parser": "^8.1.8",
     "@babel/plugin-transform-react-jsx": "^8.1.5",
     "@babel/preset-env": "^8.1.5",
-    "@babel/register": "^8.1.8",
     "@playwright/test": "^1.66.0",
     "autoprefixer": "^10.7.1",
     "babel-loader": "^10.1.1",
