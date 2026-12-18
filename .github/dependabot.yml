@@ -17,16 +17,15 @@ updates:
           - "postcss"
           - "postcss-*"
 
-  # Skip npm packages so we only get dependabot activity for vulnerable packages 
-  #     build:
-  #       patterns:
-  #         - "@babel/*"
-  #         - "babel-*"
-  #         - "core-js"
-  #         - "source-map-loader"
-  #         - "terser-*"
-  #         - "webpack"
-  #         - "webpack-*"
+      build:
+        patterns:
+          - "@babel/*"
+          - "babel-*"
+          - "core-js"
+          - "source-map-loader"
+          - "terser-*"
+          - "webpack"
+          - "webpack-*"
   
       test:
         patterns:
