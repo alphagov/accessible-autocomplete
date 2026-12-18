@@ -38,7 +38,12 @@ module.exports = {
   },
 
   plugins: [
-    ['@babel/plugin-transform-react-jsx', { pragma: 'h' }]
+    ['@babel/plugin-transform-react-jsx', {
+      pragma: 'h',
+      // Since we're using an older version of Preact use the classic mode
+      // (https://babeljs.io/docs/v8-migration#babel-preset-react)
+      runtime: 'classic'
+    }]
   ],
 
   env: {
