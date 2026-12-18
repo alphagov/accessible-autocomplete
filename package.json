@@ -62,7 +62,7 @@
     "preact": "^8.5.3",
     "source-map-loader": "^5.0.0",
     "standard": "^17.1.2",
-    "terser-webpack-plugin": "^5.3.9",
+    "terser-webpack-plugin": "^5.6.1",
     "webpack": "^5.90.1",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^5.0.1"
