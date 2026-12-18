@@ -9,6 +9,7 @@ updates:
     # Group packages into shared PR
     groups:
       css:
+        patterns:
           - "autoprefixer"
           - "cssnano"
           - "css-loader"
