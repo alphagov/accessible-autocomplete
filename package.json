@@ -62,7 +62,7 @@
     "postcss-loader": "^8.2.2",
     "preact": "^8.5.3",
     "source-map-loader": "^5.0.0",
-    "standard": "^17.1.0",
+    "standard": "^17.1.2",
     "terser-webpack-plugin": "^5.3.9",
     "webpack": "^5.90.1",
     "webpack-cli": "^5.1.4",
