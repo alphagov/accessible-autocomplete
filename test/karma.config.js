@@ -1,7 +1,3 @@
-require('@babel/register')({
-  rootMode: 'upward'
-})
-
 const playwright = require('playwright')
 const webpackConfig = require('../webpack.config.mjs')
 

@@ -106,8 +106,11 @@ const bundleStandalone = {
   ...config,
 
   devServer: {
-    allowedHosts: 'all',
-    host: '0.0.0.0',
+    // Turn off live reloading (hot, livereload) since there's an infinite loop bug.
+    // Assets will still be built but development will require a manual refresh
+    hot: false,
+    liveReload: false,
+    host: '127.0.0.1',
     port: PORT,
     static: [
       {
