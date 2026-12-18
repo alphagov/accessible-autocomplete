@@ -2,11 +2,11 @@ require('@babel/register')({
   rootMode: 'upward'
 })
 
-const puppeteer = require('puppeteer')
+const playwright = require('playwright')
 const webpackConfig = require('../webpack.config.mjs')
 
 // Use Chrome headless
-process.env.CHROME_BIN = puppeteer.executablePath()
+process.env.CHROME_BIN = playwright.chromium.executablePath()
 
 module.exports = function (config) {
   config.set({
@@ -15,8 +15,7 @@ module.exports = function (config) {
     reporters: ['mocha'],
 
     // Chrome won't run on CI unless the `--no-sandbox` and `--disable-setuid-sandbox` flags are applied
-    // Karma's Chrome Headless seems based on Puppeteer and runs into this issue:
-    // https://github.com/Googlechrome/puppeteer/issues/290
+    // See: https://github.com/Googlechrome/puppeteer/issues/290
     browsers: ['ChromeHeadlessNoSandbox'],
     customLaunchers: {
       ChromeHeadlessNoSandbox: {

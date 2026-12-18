@@ -32,7 +32,6 @@ updates:
   #         - "karma"
   #         - "karma-*"
   #         - "mocha"
-  #         - "puppeteer"
   #         - "standard"
 
   #     tools:
