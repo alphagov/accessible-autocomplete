@@ -8,7 +8,6 @@ module.exports = {
     [
       '@babel/preset-env',
       {
-        bugfixes: true,
         corejs: '3.33',
         shippedProposals: true,
         useBuiltIns: 'usage',
