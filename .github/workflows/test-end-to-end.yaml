@@ -15,7 +15,8 @@ jobs:
     timeout-minutes: 10
     runs-on: ubuntu-26.04
     container:
-      image: mcr.microsoft.com/playwright:v1.64.1-resolute
+      # When updating this image, make sure to update the other workflows as well
+      image: mcr.microsoft.com/playwright:v1.66.0-resolute
       options: --user 1001
     steps:
     - uses: actions/checkout@v7
