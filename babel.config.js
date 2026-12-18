@@ -8,9 +8,7 @@ module.exports = {
     [
       '@babel/preset-env',
       {
-        corejs: '3.33',
         shippedProposals: true,
-        useBuiltIns: 'usage',
         exclude: ['transform-typeof-symbol']
       }
     ]
@@ -43,6 +41,10 @@ module.exports = {
       // Since we're using an older version of Preact use the classic mode
       // (https://babeljs.io/docs/v8-migration#babel-preset-react)
       runtime: 'classic'
+    }],
+    ['polyfill-corejs3', {
+      method: 'usage-global',
+      version: require('./package.json').devDependencies['core-js']
     }]
   ],
 
