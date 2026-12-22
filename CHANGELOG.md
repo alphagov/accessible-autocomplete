@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+- Preserve clicks on controls below an inline autocomplete when its menu closes
+
 ## 3.0.2 (Fix release)
 
 ### Recommended change
