@@ -74,6 +74,7 @@ export default class Autocomplete extends Component {
     }
 
     this.handleComponentBlur = this.handleComponentBlur.bind(this)
+    this.handleDocumentMouseDown = this.handleDocumentMouseDown.bind(this)
     this.handleKeyDown = this.handleKeyDown.bind(this)
     this.handleUpArrow = this.handleUpArrow.bind(this)
     this.handleDownArrow = this.handleDownArrow.bind(this)
@@ -102,11 +103,57 @@ export default class Autocomplete extends Component {
   }
 
   componentDidMount () {
+    this.$ownerDocument = this.elementReferences[-1]?.ownerDocument
+    this.$ownerDocument?.addEventListener('mousedown', this.handleDocumentMouseDown, true)
     this.pollInputElement()
   }
 
   componentWillUnmount () {
+    this.$ownerDocument?.removeEventListener('mousedown', this.handleDocumentMouseDown, true)
+    this.$releaseInlineLayout?.()
     clearTimeout(this.$pollInput)
+  }
+
+  handleDocumentMouseDown (event) {
+    if (event.button !== 0) return
+    this.$releaseInlineLayout?.()
+    if (this.props.displayMenu !== 'inline' || this.state.focused === null) return
+
+    const wrapper = this.elementReferences[-1].parentNode
+    const menu = wrapper.querySelector('ul[role="listbox"]')
+    if (wrapper.contains(event.target) || !menu?.offsetHeight) return
+
+    // Let blur close the menu and confirm the value immediately, but keep
+    // the pressed control at the same position until the mouse is released.
+    const view = this.$ownerDocument.defaultView
+    const { style } = wrapper
+    const previousMinHeight = style.getPropertyValue('min-height')
+    const previousPriority = style.getPropertyPriority('min-height')
+    style.setProperty('min-height', view.getComputedStyle(wrapper).height, previousPriority)
+
+    let releaseTimer
+    const release = () => {
+      view.clearTimeout(releaseTimer)
+      style.setProperty('min-height', previousMinHeight, previousPriority)
+      view.removeEventListener('mouseup', onMouseUp, true)
+      view.removeEventListener('mousemove', onMouseMove, true)
+      view.removeEventListener('pointercancel', release, true)
+      view.removeEventListener('blur', release)
+      this.$releaseInlineLayout = null
+    }
+    const onMouseUp = event => {
+      // The native click is dispatched after mouseup.
+      if (event.button === 0) releaseTimer = view.setTimeout(release, 0)
+    }
+    const onMouseMove = event => {
+      // The mouse may be released outside the browser before it returns.
+      if (!(event.buttons & 1)) release()
+    }
+    this.$releaseInlineLayout = release
+    view.addEventListener('mouseup', onMouseUp, true)
+    view.addEventListener('mousemove', onMouseMove, true)
+    view.addEventListener('pointercancel', release, true)
+    view.addEventListener('blur', release)
   }
 
   // Applications like Dragon NaturallySpeaking will modify the
