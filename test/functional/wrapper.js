@@ -108,6 +108,24 @@ describe('Wrapper', () => {
     expect(autocompleteInput.id).to.equal(id)
   })
 
+  it('starts with a blank input when the select has no options', () => {
+    const select = injectSelectToEnhanceIntoDOM(scratch, { options: {} })
+
+    accessibleAutocomplete.enhanceSelectElement({ selectElement: select })
+
+    expect(scratch.querySelector('.autocomplete__input').value).to.equal('')
+  })
+
+  it('keeps the input blank when the selection has been cleared', () => {
+    const select = injectSelectToEnhanceIntoDOM(scratch)
+    select.selectedIndex = -1
+
+    accessibleAutocomplete.enhanceSelectElement({ selectElement: select })
+
+    expect(scratch.querySelector('.autocomplete__input').value).to.equal('')
+    expect(select.selectedIndex).to.equal(-1)
+  })
+
   it('uses the defaultValue setting to populate the input field if no option is selected', () => {
     const select = injectSelectToEnhanceIntoDOM(scratch, { selected: '' })
     accessibleAutocomplete.enhanceSelectElement({

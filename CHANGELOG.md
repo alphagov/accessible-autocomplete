@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+- Fix a crash when enhancing a select with no selected option.
+
 ## 3.0.2 (Fix release)
 
 ### Recommended change
