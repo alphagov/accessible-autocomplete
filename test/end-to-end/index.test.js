@@ -246,6 +246,15 @@ describe('Accessible Autocomplete', () => {
     expect(await page.title()).toBe('Accessible Autocomplete examples')
   })
 
+  test('should match the dropdown arrow to the field text in forced colours mode', async ({ page }) => {
+    await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' })
+
+    const $wrapper = page.locator('#tt-showAllValues')
+    const $input = $wrapper.getByRole('combobox')
+    const textColour = await $input.evaluate(input => window.getComputedStyle(input).color)
+    await expect($wrapper.locator('polygon')).toHaveCSS('fill', textColour)
+  })
+
   basicExample()
   customTemplatesExample()
   classesPropsExamples()
