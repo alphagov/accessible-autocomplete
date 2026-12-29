@@ -162,6 +162,8 @@ git push --no-verify
    git push --tags
    ```
 
+   Pushing the version tag deploys the examples site to GitHub Pages from that tag.
+
 ### Publish the release to npm
 
 1. Check out the **main** branch and pull the latest changes.
