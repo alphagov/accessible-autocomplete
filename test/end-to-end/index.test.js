@@ -55,6 +55,21 @@ const basicExample = () => {
       await expect($option2).toHaveAttribute('aria-selected', 'true')
     })
 
+    test('Escape from a suggestion returns focus without confirming it', async ({ page }) => {
+      await $input.fill('ita')
+      await page.keyboard.press('ArrowDown')
+      await expect($menu.getByRole('option').first()).toBeFocused()
+      await page.keyboard.press('Escape')
+      await expect($menu).toBeHidden()
+      await expect($input).toBeFocused()
+      await expect($input).toHaveValue('ita')
+      await expect($input).toHaveAttribute('aria-expanded', 'false')
+
+      await page.keyboard.type('l')
+      await expect($menu).toBeVisible()
+      await expect($input).toHaveValue('ital')
+    })
+
     test('should announce status changes using two alternately updated aria live regions', async () => {
       const $regionA = $wrapper.getByRole('status').nth(0)
       const $regionB = $wrapper.getByRole('status').nth(1)
