@@ -393,6 +393,12 @@ export default class Autocomplete extends Component {
         this.handleEnter(event)
         break
       case 'escape':
+        if (this.state.menuOpen && this.state.focused >= 0 && this.state.focused !== null) {
+          // Move focus before hiding the option so dismissal is not a blur or a choice.
+          this.elementReferences[-1].focus()
+          this.setState({ menuOpen: false, selected: -1, hovered: null })
+          break
+        }
         this.handleComponentBlur({
           query: this.state.query
         })
