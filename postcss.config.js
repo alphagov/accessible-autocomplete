@@ -1,6 +1,5 @@
 const autoprefixer = require('autoprefixer')
 const cssnano = require('cssnano')
-const cssnanoPresetDefault = require('cssnano-preset-default')
 
 /**
  * PostCSS config
@@ -11,6 +10,6 @@ module.exports = {
     autoprefixer({ env: 'stylesheets' }),
 
     // Always minify CSS
-    cssnano({ preset: [cssnanoPresetDefault] })
+    cssnano()
   ]
 }

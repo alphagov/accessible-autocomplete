@@ -1,69 +1,64 @@
 version: 2
 
 updates:
-  # Skip npm packages so we only get dependabot activity for vulnerable packages  
   # Update npm packages
-  # - package-ecosystem: npm
-  #   directory: /
-  #   open-pull-requests-limit: 10
+  - package-ecosystem: npm
+    directory: /
+    open-pull-requests-limit: 10
 
-  #   # Group packages into shared PR
-  #   groups:
-  #     build:
-  #       patterns:
-  #         - "@babel/*"
-  #         - "autoprefixer"
-  #         - "babel-*"
-  #         - "core-js"
-  #         - "cssnano"
-  #         - "cssnano-*"
-  #         - "css-loader"
-  #         - "mini-css-extract-plugin"
-  #         - "postcss"
-  #         - "postcss-*"
-  #         - "source-map-loader"
-  #         - "terser-*"
-  #         - "webpack"
-  #         - "webpack-*"
-  #
-  #     test:
-  #       patterns:
-  #         - "@wdio/*"
-  #         - "chai"
-  #         - "devtools"
-  #         - "karma"
-  #         - "karma-*"
-  #         - "mocha"
-  #         - "puppeteer"
-  #         - "standard"
-  #         - "webdriverio"
+    # Group packages into shared PR
+    groups:
+      css:
+        patterns:
+          - "autoprefixer"
+          - "cssnano"
+          - "css-loader"
+          - "mini-css-extract-plugin"
+          - "postcss"
+          - "postcss-*"
 
-  #     tools:
-  #       patterns:
-  #         - "chalk"
-  #         - "cross-env"
-  #         - "dotenv"
-  #         - "husky"
-  #         - "npm-run-all"
+      build:
+        patterns:
+          - "@babel/*"
+          - "babel-*"
+          - "core-js"
+          - "source-map-loader"
+          - "terser-*"
+          - "webpack"
+          - "webpack-*"
+  
+      test:
+        patterns:
+          - "chai"
+          - "karma"
+          - "karma-*"
+          - "mocha"
+          - "standard"
 
-  #   reviewers:
-  #     - alphagov/design-system-developers
+      tools:
+        patterns:
+          - "cross-env"
+          - "husky"
+          - "npm-run-all"
 
-  #   # Schedule run on 1st of every month, local time
-  #   schedule:
-  #     interval: monthly
-  #     time: "10:30"
-  #     timezone: "Europe/London"
+    reviewers:
+      - alphagov/design-system-developers
 
-  #   versioning-strategy: increase
+    # Schedule run on 1st of every month, local time
+    schedule:
+      interval: monthly
+      time: "10:30"
+      timezone: "Europe/London"
 
-  #   allow:
-  #     # Include direct package.json updates
-  #     - dependency-type: direct
+    versioning-strategy: increase
 
-  #     # Include indirect browser data updates
-  #     # https://caniuse.com
-  #     - dependency-name: caniuse-lite
+    allow:
+      # Include direct package.json updates
+      - dependency-type: direct
+
+      # Include indirect browser data updates
+      # https://caniuse.com
+      - dependency-name: caniuse-lite
 
   # Update GitHub Actions
   - package-ecosystem: github-actions

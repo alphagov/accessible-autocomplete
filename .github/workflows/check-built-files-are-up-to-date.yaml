@@ -1,0 +1,38 @@
+# Ensure that no pull requests are merged without the latest build being commited.
+name: Check built files are up-to-date
+
+on:
+  pull_request:
+
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    name: Check built files are up-to-date
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          cache: npm
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # Run check for `npm run build` unstaged changes
+      - name: Check for unstaged changes
+        run: node scripts/check-staged.mjs
