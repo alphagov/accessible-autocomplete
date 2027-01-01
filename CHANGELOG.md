@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+- [Pull request #824: Keep the menu out of the tab sequence when it scrolls](https://github.com/alphagov/accessible-autocomplete/pull/824)
+
 ## 3.0.2 (Fix release)
 
 ### Recommended change
