@@ -237,6 +237,33 @@ const classesPropsExamples = () => {
   })
 }
 
+const scrollableMenuExample = () => {
+  describe('scrollable menu', () => {
+    test('should move focus to the next focusable element when tabbing away from the input', async ({ page }) => {
+      const $wrapper = page.locator('#tt-default')
+      const $input = $wrapper.getByRole('combobox')
+      const $menu = $wrapper.getByRole('listbox')
+      const $nextInput = page.locator('#tt-minLength').getByRole('combobox')
+
+      await $input.click()
+      // 'a' matches most countries, so the menu overflows its `max-height` and scrolls
+      await $input.fill('a')
+      await expect($menu).toBeVisible()
+
+      const menuIsScrollable = await $menu.evaluate((menu) => menu.scrollHeight > menu.clientHeight)
+      expect(menuIsScrollable).toBe(true)
+
+      // Browsers can make a scrollable element a tab stop. Tabbing from the input
+      // must reach the next focusable element rather than the menu, which closes
+      // as soon as the input loses focus and would leave focus on `<body>`
+      await page.keyboard.press('Tab')
+
+      await expect($menu).toBeHidden()
+      await expect($nextInput).toBeFocused()
+    })
+  })
+}
+
 describe('Accessible Autocomplete', () => {
   beforeEach(async ({ page }) => {
     await page.goto('/')
@@ -249,6 +276,7 @@ describe('Accessible Autocomplete', () => {
   basicExample()
   customTemplatesExample()
   classesPropsExamples()
+  scrollableMenuExample()
 })
 
 describe('Accessible Autocomplete Preact', () => {
