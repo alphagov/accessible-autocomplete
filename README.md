@@ -203,7 +203,7 @@ Type: `string | null`
 
 Adds custom html classes to the generated `input` element.
 
-If [`autoselect`](#autoselect) is set to `true`, the option [`hintClasses`](#hintClasses) can be configured separately or it will default to the `inputClasses` value.
+If [`autoselect`](#autoselect-default-false) is set to `true`, the option [`hintClasses`](#hintclasses-default-null) can be configured separately or it will default to the `inputClasses` value.
 
 #### `hintClasses` (default: `null`)
 
@@ -211,7 +211,7 @@ Type: `string | null`
 
 Adds custom html classes to the additional `input` element that appears when what the user typed matches the start of a suggestion.
 
-If [`autoselect`](#autoselect) is set to `true`, the option [`inputClasses`](#inputClasses) will be used as the default value unless `hintClasses` is set to an empty string `''`.
+If [`autoselect`](#autoselect-default-false) is set to `true`, the option [`inputClasses`](#inputclasses-default-null) will be used as the default value unless `hintClasses` is set to an empty string `''`.
 
 #### `menuAttributes` (default: `{}`)
 
@@ -221,7 +221,7 @@ Sets html attributes and their values on the generated `ul` menu element. Useful
 
 > [!NOTE]
 >
-> To maintain assistive technology support, menu attributes `id`, `role` and `onMouseLeave` cannot be overridden using `menuAttributes`. Setting `className` will append to the component default and [`menuClasses`](#menuClasses) values.
+> To maintain assistive technology support, menu attributes `id`, `role` and `onMouseLeave` cannot be overridden using `menuAttributes`. Setting `className` will append to the component default and [`menuClasses`](#menuclasses-default-null) values.
 
 
 #### `menuClasses` (default: `null`)
